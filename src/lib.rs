@@ -15,6 +15,7 @@ use std::{
 };
 pub use tokio;
 pub use tokio_util;
+pub mod pqkx;
 pub mod proxy;
 pub mod socket_client;
 pub mod tcp;

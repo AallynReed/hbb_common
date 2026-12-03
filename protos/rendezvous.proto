@@ -10,6 +10,8 @@ message IdPk {
   string dtls_fingerprint = 3;
   // Newest key exchange version the signer speaks; absent, i.e. 0, is the original scheme.
   uint32 kx_version = 4;
+  // ML-KEM-768 encapsulation key for the hybrid key exchange; empty when not offered.
+  bytes mlkem_ek = 1001;
 }
 
 message RegisterPeer {

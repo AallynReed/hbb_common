@@ -95,9 +95,9 @@ impl Stream {
                 self.set_key(key);
                 Ok(())
             }
-            1 => match self {
+            1 | tcp::KX_VERSION_HYBRID => match self {
                 #[cfg(feature = "webrtc")]
-                Stream::WebRTC(_) => bail!("key exchange version 1 does not apply to WebRTC"),
+                Stream::WebRTC(_) => bail!("key exchange version {} does not apply to WebRTC", t.picked),
                 Stream::WebSocket(s) => s.set_key_split(key, is_initiator, t),
                 Stream::Tcp(s) => s.set_key_split(key, is_initiator, t),
             },

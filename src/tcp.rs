@@ -41,6 +41,22 @@ pub fn kx_version_for(advertised: u32) -> u32 {
     advertised.min(KX_VERSION_LATEST)
 }
 
+/// Peer-to-peer only: version 1's split keys over the X25519 key mixed with an ML-KEM-768
+/// secret (see `pqkx`). Far from upstream's numbering so it never means anything else there,
+/// and never offered to or picked against a rendezvous server.
+pub const KX_VERSION_HYBRID: u32 = 0x5051;
+
+/// The version a controller runs against a controlled peer: hybrid when the peer advertised it
+/// and signed an ML-KEM key with it, otherwise what `kx_version_for` picks.
+#[inline]
+pub fn kx_version_peer_for(advertised: u32, has_mlkem_key: bool) -> u32 {
+    if advertised == KX_VERSION_HYBRID && has_mlkem_key {
+        KX_VERSION_HYBRID
+    } else {
+        kx_version_for(advertised)
+    }
+}
+
 const KX_SPLIT_CONTEXT: &[u8] = b"rdkx-spl";
 const KX_SPLIT_INITIATOR: u8 = 1;
 const KX_SPLIT_RESPONDER: u8 = 2;
