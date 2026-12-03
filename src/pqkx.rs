@@ -11,6 +11,7 @@ use ml_kem::{
     Ciphertext, EncodedSizeUser, KemCore, MlKem768,
 };
 use rand::rngs::OsRng;
+use std::convert::TryFrom;
 use sodiumoxide::crypto::{
     generichash,
     secretbox::{self, Key},
